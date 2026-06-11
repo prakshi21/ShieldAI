@@ -1,0 +1,35 @@
+# Python files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Environments
+.venv/
+venv/
+env/
+ENV/
+dist/
+build/
+
+# Dataset Files (Huge 150MB csv files)
+data/creditcard.csv
+
+# Saved Model Binaries (Pickle files)
+models/*.pkl
+*.pkl
+
+# Query Logs and Audit Logs
+data/prediction_logs.json
+
+# IDE settings
+.vscode/
+.idea/
+.gemini/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
