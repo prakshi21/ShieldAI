@@ -6,12 +6,12 @@
     <title>ShieldAI - Credit Card Fraud Detection System</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
-    <!-- Chart.js for interactive model comparisons -->
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="app-container">
-        <!-- Sidebar Navigation -->
+
         <aside class="sidebar">
             <div class="sidebar-header">
                 <div class="logo-icon">🛡️</div>
@@ -20,7 +20,7 @@
                     <span>FraudGuard v1.0</span>
                 </div>
             </div>
-            
+
             <nav class="nav-menu">
                 <a href="#" class="nav-item active" data-tab="dashboard-tab">
                     <span class="icon">📊</span> Dashboard
@@ -32,7 +32,7 @@
                     <span class="icon">📝</span> Historical Logs
                 </a>
             </nav>
-            
+
             <div class="sidebar-footer">
                 <div class="status-indicator">
                     <span class="dot pulse"></span>
@@ -41,9 +41,8 @@
             </div>
         </aside>
 
-        <!-- Main Content Area -->
         <main class="main-content">
-            <!-- Top Navbar -->
+
             <header class="top-bar">
                 <div class="page-title">
                     <h1 id="tab-title">Analytics Dashboard</h1>
@@ -54,9 +53,8 @@
                 </div>
             </header>
 
-            <!-- TAB 1: Dashboard -->
             <section id="dashboard-tab" class="tab-content active">
-                <!-- Stat Cards -->
+
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="card-icon blue">📦</div>
@@ -92,13 +90,11 @@
                     </div>
                 </div>
 
-                <!-- Pipeline Performance Visualization Section -->
                 <div class="dashboard-section-header">
                     <h2>Model Pipeline Performance</h2>
                     <p>Metrics generated during the training and validation phase on holdout test set (20% split)</p>
                 </div>
 
-                <!-- Pipeline Plots Grid -->
                 <div class="plots-grid">
                     <div class="plot-card">
                         <h3>Precision-Recall (PR) Curve</h3>
@@ -130,7 +126,6 @@
                     </div>
                 </div>
 
-                <!-- Interactive Comparative Chart -->
                 <div class="comparison-section">
                     <div class="comparison-card">
                         <h3>Model Comparison Metrics</h3>
@@ -142,18 +137,16 @@
                 </div>
             </section>
 
-            <!-- TAB 2: Simulator -->
             <section id="simulator-tab" class="tab-content">
                 <div class="simulator-layout">
-                    <!-- Form Column -->
+
                     <div class="form-container">
                         <div class="form-card">
                             <div class="form-card-header">
                                 <h3>Transaction Parameters</h3>
                                 <p>Load dataset templates or input transaction features manually</p>
                             </div>
-                            
-                            <!-- Template Buttons -->
+
                             <div class="template-selector">
                                 <button type="button" class="btn btn-secondary fill-safe-btn">
                                     🟢 Fill Safe Sample
@@ -180,7 +173,7 @@
                                 </div>
 
                                 <div class="pca-grid">
-                                    <!-- Generates V1-V28 inputs dynamically via Javascript -->
+
                                     <div id="pca-inputs-target" class="pca-inputs-target"></div>
                                 </div>
 
@@ -191,21 +184,18 @@
                         </div>
                     </div>
 
-                    <!-- Prediction Results Column -->
                     <div class="results-container">
-                        <!-- Default empty state -->
+
                         <div id="empty-results-state" class="empty-results-state">
                             <div class="empty-icon">🛡️</div>
                             <h3>Awaiting Transaction Input</h3>
                             <p>Submit transaction details on the left to initialize machine learning threat assessment & SHAP explanation pipeline.</p>
                         </div>
 
-                        <!-- Results details (hidden by default) -->
                         <div id="active-results-state" class="active-results-state" style="display: none;">
                             <div class="result-card">
                                 <h3>Inference Result</h3>
-                                
-                                <!-- Risk Score Ring -->
+
                                 <div class="gauge-wrapper">
                                     <svg class="radial-progress" viewBox="0 0 100 100">
                                         <circle class="bg" cx="50" cy="50" r="40"></circle>
@@ -217,7 +207,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Result Badges -->
                                 <div class="badges-row">
                                     <div class="result-badge-container">
                                         <span class="badge-title">Threat Level</span>
@@ -229,13 +218,12 @@
                                     </div>
                                 </div>
 
-                                <!-- SHAP Explainability Section -->
                                 <div class="shap-section">
                                     <h4>SHAP Feature Explanation</h4>
                                     <p class="shap-desc">Showing feature contribution weights. <span class="text-red">Red</span> indicates factors driving fraud risk up, <span class="text-green">Green</span> indicates factors pulling risk down.</p>
-                                    
+
                                     <div id="shap-bars-container" class="shap-bars-container">
-                                        <!-- SHAP bars generated dynamically -->
+
                                     </div>
                                 </div>
                             </div>
@@ -244,14 +232,13 @@
                 </div>
             </section>
 
-            <!-- TAB 3: Logs -->
             <section id="logs-tab" class="tab-content">
                 <div class="logs-card">
                     <div class="logs-header">
                         <h3>Prediction Audit Trail</h3>
                         <p>Detailed history of recent transactions processed by ShieldAI API (most recent first)</p>
                     </div>
-                    
+
                     <div class="table-wrapper">
                         <table class="logs-table">
                             <thead>
@@ -277,7 +264,6 @@
         </main>
     </div>
 
-    <!-- Script Section -->
     <script>
         // Sample templates for testing
         const SAFE_SAMPLE = {
@@ -319,17 +305,17 @@
             item.addEventListener("click", (e) => {
                 e.preventDefault();
                 const targetTab = item.getAttribute("data-tab");
-                
+
                 // Switch active nav item
                 navItems.forEach(nav => nav.classList.remove("active"));
                 item.classList.add("active");
-                
+
                 // Switch visible tab layout
                 document.querySelectorAll(".tab-content").forEach(content => {
                     content.classList.remove("active");
                 });
                 document.getElementById(targetTab).classList.add("active");
-                
+
                 // Set page titles dynamically
                 const tabTitle = document.getElementById("tab-title");
                 const tabSubtitle = document.getElementById("tab-subtitle");
@@ -364,28 +350,28 @@
         const form = document.getElementById("prediction-form");
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
-            
+
             // Gather input fields into single object
             const formData = new FormData(form);
             const payload = {};
             formData.forEach((value, key) => {
                 payload[key] = parseFloat(value);
             });
-            
+
             // Display loading or visual updates
             const submitBtn = document.querySelector(".submit-btn");
             submitBtn.disabled = true;
             submitBtn.innerText = "Auditing transaction features...";
-            
+
             try {
                 const response = await fetch('/api/predict', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                
+
                 const data = await response.json();
-                
+
                 if (response.ok) {
                     displayPredictionResult(data);
                 } else {
@@ -403,22 +389,22 @@
         function displayPredictionResult(res) {
             document.getElementById("empty-results-state").style.display = "none";
             document.getElementById("active-results-state").style.display = "block";
-            
+
             // Set values
             const pct = Math.round(res.probability * 100);
             document.getElementById("risk-score-value").innerText = `${pct}%`;
-            
+
             // Update circular gauge
             const circle = document.getElementById("gauge-progress-circle");
             // Circumference of radius 40 is 2 * pi * 40 ≈ 251.2
             const offset = 251.2 - (pct / 100) * 251.2;
             circle.style.strokeDashoffset = offset;
-            
+
             // Add threat color based on risk levels
             const riskBadge = document.getElementById("risk-badge");
             riskBadge.innerText = res.risk_level.toUpperCase();
             riskBadge.className = "badge"; // Reset
-            
+
             // Visual accents based on threat
             if (res.risk_level === "High") {
                 circle.style.stroke = "var(--threat-red)";
@@ -430,25 +416,25 @@
                 circle.style.stroke = "var(--threat-green)";
                 riskBadge.classList.add("badge-success");
             }
-            
+
             // Set confidence
             const confidencePct = (res.confidence * 100).toFixed(1);
             document.getElementById("confidence-badge").innerText = `${confidencePct}%`;
-            
+
             // Render SHAP Bars
             const shapContainer = document.getElementById("shap-bars-container");
             shapContainer.innerHTML = ""; // Reset
-            
+
             if (res.explanation && res.explanation.length > 0) {
                 res.explanation.forEach(item => {
                     const absVal = Math.abs(item.impact);
                     // Scaling bar factor (scale values relative to max impact)
                     const maxImpact = Math.max(...res.explanation.map(x => Math.abs(x.impact))) || 0.1;
                     const widthPct = Math.min(100, Math.round((absVal / maxImpact) * 100));
-                    
+
                     const isPositive = item.impact > 0;
                     const barColorClass = isPositive ? "bar-red" : "bar-green";
-                    
+
                     shapContainer.innerHTML += `
                         <div class="shap-row">
                             <div class="shap-feature-name">${item.feature} <span class="val">(${item.value.toFixed(2)})</span></div>
@@ -470,25 +456,25 @@
         async function fetchLogs() {
             const tableBody = document.getElementById("logs-table-body");
             tableBody.innerHTML = `<tr><td colspan="7" class="loading-logs">Syncing with server prediction database...</td></tr>`;
-            
+
             try {
                 const response = await fetch('/api/logs');
                 const logs = await response.json();
-                
+
                 if (response.ok && logs.length > 0) {
                     tableBody.innerHTML = "";
                     logs.forEach(log => {
                         const date = new Date(log.timestamp).toLocaleTimeString();
                         const pct = (log.probability * 100).toFixed(1);
                         const conf = (log.confidence * 100).toFixed(1);
-                        
+
                         let badgeClass = "badge-success";
                         if (log.risk_level === "High") badgeClass = "badge-danger";
                         else if (log.risk_level === "Medium") badgeClass = "badge-warning";
-                        
+
                         // Action link to populate simulator with these exact V values
                         const rawJson = JSON.stringify(log);
-                        
+
                         tableBody.innerHTML += `
                             <tr>
                                 <td>${date}</td>
@@ -518,7 +504,7 @@
             // Populate form
             const keys = ["Time", "Amount"];
             for (let i = 1; i <= 28; i++) keys.push(`V${i}`);
-            
+
             keys.forEach(k => {
                 const input = document.getElementById(k);
                 if (input) {
@@ -526,10 +512,10 @@
                     input.value = record[k] !== undefined ? record[k] : record[`original_${k.toLowerCase()}`] || 0.0;
                 }
             });
-            
+
             // Switch tabs to simulator
             document.querySelector('[data-tab="simulator-tab"]').click();
-            
+
             // Render the cached result instantly so the user doesn't wait
             displayPredictionResult(record);
         }
@@ -539,12 +525,12 @@
             try {
                 const response = await fetch('/api/analytics');
                 const data = await response.json();
-                
+
                 if (response.ok) {
                     // Update active model badge in top header
                     document.querySelector(".model-badge").innerText = `Active Model: ${data.best_model_name}`;
                     document.getElementById("opt-model-name").innerText = data.best_model_name;
-                    
+
                     // Render comparison metrics chart if model comparison is available
                     if (data.models && Object.keys(data.models).length > 0) {
                         renderComparisonChart(data.models);
@@ -562,17 +548,17 @@
         // Render comparative chart using Chart.js
         function renderComparisonChart(modelsData) {
             const ctx = document.getElementById('comparisonChart').getContext('2d');
-            
+
             const labels = Object.keys(modelsData);
             const precisionData = labels.map(k => (modelsData[k].Precision * 100).toFixed(1));
             const recallData = labels.map(k => (modelsData[k].Recall * 100).toFixed(1));
             const f1Data = labels.map(k => ((modelsData[k]['F1-Score'] || 0) * 100).toFixed(1));
             const prAucData = labels.map(k => (modelsData[k]['PR-AUC'] * 100).toFixed(1));
-            
+
             if (comparisonChart) {
                 comparisonChart.destroy();
             }
-            
+
             comparisonChart = new Chart(ctx, {
                 type: 'bar',
                 data: {

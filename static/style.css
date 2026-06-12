@@ -1,20 +1,20 @@
-/* Modern Cyber-Security CSS System - ShieldAI */
+
 :root {
     --bg-dark: #0a0f1d;
     --bg-sidebar: #0f172a;
     --bg-card: #1e293b;
     --border-color: #334155;
-    
+
     --text-primary: #f8fafc;
     --text-secondary: #94a3b8;
     --text-muted: #64748b;
-    
+
     --theme-blue: #3b82f6;
     --theme-purple: #8b5cf6;
     --threat-green: #10b981;
     --threat-yellow: #f59e0b;
     --threat-red: #ef4444;
-    
+
     --transition-speed: 0.25s;
     --font-stack: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
@@ -33,14 +33,12 @@ body {
     height: 100vh;
 }
 
-/* Layout Container */
 .app-container {
     display: flex;
     height: 100vh;
     width: 100vw;
 }
 
-/* Sidebar Navigation */
 .sidebar {
     width: 260px;
     background-color: var(--bg-sidebar);
@@ -148,7 +146,6 @@ body {
     }
 }
 
-/* Main Content Area */
 .main-content {
     flex-grow: 1;
     display: flex;
@@ -188,7 +185,6 @@ body {
     border-radius: 6px;
 }
 
-/* Tab Management */
 .tab-content {
     display: none;
     padding: 32px;
@@ -204,7 +200,6 @@ body {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Dashboard Metrics CSS */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -261,7 +256,6 @@ body {
 .trend.neutral { color: var(--text-muted); }
 .trend.purple { color: var(--theme-purple); }
 
-/* Dashboard Sections */
 .dashboard-section-header {
     margin-top: 8px;
     margin-bottom: 20px;
@@ -279,7 +273,6 @@ body {
     color: var(--text-secondary);
 }
 
-/* Plots Grid */
 .plots-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
@@ -323,7 +316,6 @@ body {
     border-radius: 4px;
 }
 
-/* Model Comparison Section */
 .comparison-section {
     margin-bottom: 32px;
 }
@@ -342,7 +334,6 @@ body {
     margin-top: 12px;
 }
 
-/* TAB 2: Simulator Layout */
 .simulator-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -350,7 +341,6 @@ body {
     align-items: start;
 }
 
-/* Form Styles */
 .form-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -495,7 +485,6 @@ body {
     background-color: rgba(10, 15, 29, 0.4);
 }
 
-/* Simulator Results Column Styles */
 .results-container {
     position: sticky;
     top: 0;
@@ -548,7 +537,6 @@ body {
     padding-bottom: 12px;
 }
 
-/* Radial Gauge Ring */
 .gauge-wrapper {
     position: relative;
     width: 140px;
@@ -575,7 +563,7 @@ body {
     stroke: var(--theme-blue);
     stroke-linecap: round;
     stroke-dasharray: 251.2;
-    stroke-dashoffset: 251.2; /* Will change dynamically */
+    stroke-dashoffset: 251.2;
     transition: stroke-dashoffset 0.8s ease-in-out, stroke 0.3s;
 }
 
@@ -603,7 +591,6 @@ body {
     margin-top: 2px;
 }
 
-/* Badges Row */
 .badges-row {
     display: flex;
     justify-content: space-around;
@@ -642,7 +629,6 @@ body {
 .badge-warning { background-color: rgba(245, 158, 11, 0.15); color: #fde68a; }
 .badge-danger { background-color: rgba(239, 68, 68, 0.15); color: #fca5a5; }
 
-/* SHAP explainability UI */
 .shap-section h4 {
     font-size: 13px;
     font-weight: 600;
@@ -712,7 +698,6 @@ body {
     font-weight: 600;
 }
 
-/* TAB 3: Historical Logs Table styles */
 .logs-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-color);

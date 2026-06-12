@@ -8,7 +8,6 @@ from src.predict import predict_single_transaction
 
 app = Flask(__name__)
 
-# Constants
 MODEL_PATH = "models/best_model.pkl"
 SCALER_PATH = "models/scaler.pkl"
 COMPARISON_PATH = "models/model_comparison.json"
@@ -43,13 +42,11 @@ def predict():
         if not data:
             return jsonify({"error": "No input data provided"}), 400
             
-        # Ensure model is trained
         if not os.path.exists(MODEL_PATH) or not os.path.exists(SCALER_PATH):
             return jsonify({
                 "error": "Model files not found. The model is currently training or needs to be trained."
             }), 503
             
-        # Run prediction
         result = predict_single_transaction(data, model_path=MODEL_PATH, scaler_path=SCALER_PATH)
         return jsonify(result)
         
@@ -74,10 +71,8 @@ def get_analytics():
     """Returns dataset summary statistics and model comparisons."""
     analytics = {}
     
-    # 1. Dataset stats
     analytics["dataset"] = get_fallback_stats()
     
-    # 2. Model performance comparisons
     if os.path.exists(COMPARISON_PATH):
         try:
             with open(COMPARISON_PATH, 'r') as f:
@@ -87,7 +82,6 @@ def get_analytics():
     else:
         analytics["models"] = {}
         
-    # 3. Best model name
     best_model_name = "N/A"
     if os.path.exists(COMPARISON_PATH):
         try:
@@ -99,7 +93,6 @@ def get_analytics():
             pass
     analytics["best_model_name"] = best_model_name
     
-    # 4. Classification report details
     if os.path.exists(CLASSIFICATION_REPORT_PATH):
         try:
             with open(CLASSIFICATION_REPORT_PATH, 'r') as f:
@@ -112,5 +105,4 @@ def get_analytics():
     return jsonify(analytics)
 
 if __name__ == '__main__':
-    # Run server locally on port 5000
     app.run(debug=True, host='0.0.0.0', port=5000)
